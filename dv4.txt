@@ -1,0 +1,16 @@
+import nltk
+from nltk.tag import hmm
+train_data = [
+[('The','DET'), ('cat','NOUN'), ('runs','VERB')],
+[('A','DET'), ('dog','NOUN'), ('eats','VERB')],
+[('The','DET'), ('boy','NOUN'), ('plays','VERB')]
+]
+trainer = hmm.HiddenMarkovModelTrainer()
+tagger = trainer.train_supervised(train_data)
+test_sentence = input("Enter a sentence for tagging: ").split()
+print("\nTagged Output:")
+print(tagger.tag(test_sentence))
+Output
+Enter a sentence for tagging: The dog runs
+Tagged Output:
+[('The','DET'), ('dog','NOUN'), ('runs','VERB')]

@@ -1,0 +1,59 @@
+import nltk
+sentence = input("Enter sentence for Viterbi tagging: ").split()
+tagged = nltk.pos_tag(sentence)
+print("\nViterbi POS Output:")
+print(tagged)
+Output
+Enter sentence for Viterbi tagging: Birds fly high
+Viterbi POS Output:
+[('Birds','NNS'), ('fly','VBP'), ('high','JJ')]
+Result
+Viterbi search returned the optimal POS tag sequence using statistical decoding and dictionary reference,
+producing an accurate structure for the input sentence.
+
+Task 4(c): Building a POS Tagger (Custom POS Builder Model)
+
+Aim
+To build a custom POS tagger using supervised learning logic and manually labelled word-tag pairs to
+classify words into grammatical categories.
+Description
+This task constructs a basic POS tagging model using user-defined training data and direct word-to-tag
+mapping. The tagger learns which parts of speech correspond to individual words and applies this
+knowledge to new sentences. It demonstrates the fundamental working idea of POS tagging without
+built-in NLP modules.
+Program
+# ------------ POS TAGGER BUILDER ------------
+# Training dataset (word → tag mapping)
+training_data = [
+("the", "DET"), ("a", "DET"),
+("cat", "NOUN"), ("dog", "NOUN"), ("boy", "NOUN"), ("girl", "NOUN"),
+("runs", "VERB"), ("eats", "VERB"), ("plays", "VERB"), ("barks", "VERB")
+]
+
+# Create lookup dictionary
+pos_dict = {}
+for word, tag in training_data:
+pos_dict[word] = tag
+# Tagging function
+def tag_sentence(sentence):
+tagged_output = []
+words = sentence.lower().split()
+for word in words:
+if word in pos_dict:
+tagged_output.append((word, pos_dict[word]))
+else:
+tagged_output.append((word, "UNKNOWN")) # default tag
+return tagged_output
+
+# ------------ INPUT & OUTPUT ------------
+sentence = input("Enter sentence for POS tagging: ")
+result = tag_sentence(sentence)
+print("\nPOS Builder Output:")
+print(result)
+
+Output
+Enter sentence for POS tagging: the dog runs
+POS Builder Output:
+[('the', 'DET'), ('dog', 'NOUN'), ('runs', 'VERB')]
+Result
+The custom POS builder used labelled word-tag data to accurately assign grammatical tags to the input

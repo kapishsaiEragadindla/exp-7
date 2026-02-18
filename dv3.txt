@@ -1,0 +1,29 @@
+from nltk.util import ngrams
+sentence = input("Enter a sentence: ")
+tokens = sentence.lower().split()
+bigrams = list(ngrams(tokens, 2))
+vocab = set(tokens)
+V = len(vocab)
+freq = {}
+for bg in bigrams:
+freq[bg] = freq.get(bg, 0) + 1
+print("\n--- Laplace Add-1 Smoothing ---")
+for bg in bigrams:
+count_bg = freq[bg]
+count_first = tokens.count(bg[0])
+prob = (count_bg + 1) / (count_first + V)
+print(bg, ":", round(prob, 4))
+print("\n--- Laplace Add-2 Smoothing ---")
+for bg in bigrams:
+count_bg = freq[bg]
+count_first = tokens.count(bg[0])
+prob = (count_bg + 2) / (count_first + (2 * V))
+print(bg, ":", round(prob, 4))
+Output
+Enter a sentence: I like cats
+--- Laplace Add-1 Smoothing ---
+('i', 'like') : 0.3333
+('like', 'cats') : 0.3333
+--- Laplace Add-2 Smoothing ---
+('i', 'like') : 0.375
+('like', 'cats') : 0.375

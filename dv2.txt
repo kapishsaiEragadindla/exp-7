@@ -1,0 +1,42 @@
+from nltk.util import ngrams
+# Morphology
+word = input("Enter a word: ")
+prefixes = []
+suffixes = []
+for i in range(1, len(word)):
+prefixes.append(word[:i])
+suffixes.append(word[i:])
+print("\nMorphological Analysis")
+print("Original word:", word)
+print("Prefixes:", prefixes)
+print("Suffixes:", suffixes)
+print("Word length:", len(word))
+# N-Grams
+sentence = input("\nEnter a sentence for N-gram analysis: ")
+tokens = sentence.split()
+unigrams = list(ngrams(tokens, 1))
+bigrams = list(ngrams(tokens, 2))
+trigrams = list(ngrams(tokens, 3))
+print("\nN-Gram Analysis")
+print("Unigrams:", unigrams)
+print("Bigrams:", bigrams)
+print("Trigrams:", trigrams)
+print("Total words:", len(tokens))
+print("Total bigrams:", len(bigrams))
+print("Total trigrams:", len(trigrams))
+
+Output
+Enter a word: processing
+Morphological Analysis
+Original word: processing
+Prefixes: ['p', 'pr', 'pro', 'proc', 'proce', 'proces', 'process', 'processi', 'processin']
+Suffixes: ['rocessing', 'ocessing', 'cessing', 'essing', 'ssing', 'sing', 'ing', 'ng', 'g']
+Word length: 10
+Enter a sentence for N-gram analysis: I love Natural Language Processing
+N-Gram Analysis
+Unigrams: [('I',), ('love',), ('Natural',), ('Language',), ('Processing',)]
+Bigrams: [('I', 'love'), ('love', 'Natural'), ('Natural', 'Language'), ('Language', 'Processing')]
+Trigrams: [('I', 'love', 'Natural'), ('love', 'Natural', 'Language'), ('Natural', 'Language', 'Processing')]
+Total words: 5
+Total bigrams: 4
+Total trigrams: 3
